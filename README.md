@@ -2,11 +2,16 @@
 
 **MyHub is a local desktop hub for playable Space Engineers 2 prototypes and ongoing projects.** It keeps project status, tasks, handoff notes, images, and community catalogs in one place. Its MCP server lets Codex, Claude Code, OpenCode, and other MCP clients read and update the same workspace.
 
+MyHub is designed to work alongside the [`prototype-engineers` skill](https://github.com/KeenSoftwareHouse/Se2PrototypeHubandSkill/blob/main/prototype-engineers/SKILL.md), the Space Engineers 2 prototyping skill provided by Keen Software House. The skill takes an idea through research, C# plugin implementation, build, in-game iteration, and packaging. MyHub provides the persistent library around that workflow: import the skill's packaged prototype, keep its description and development status, track follow-up tasks and playtest notes, and make it easy to find again later.
+
+AI tools connected through MyHub's MCP endpoint can list prototypes, inspect their status and history, add tasks or handoff notes, and resume work from the same project record. Community repositories can publish a `myhub-community.json` catalog so their prototypes can be indexed, previewed, and imported from MyHub as well. This makes MyHub a searchable catalog and continuity layer for prototypes produced with the skill; it does not run or replace the skill itself.
+
 MyHub is a single-user application. The desktop app and MCP endpoint listen on loopback only; project data stays on your computer unless you choose to install a community release.
 
 ## Features
 
 - Import and install SE2 plugin prototype ZIPs from disk or from a community catalog.
+- Keep prototypes created with the [`prototype-engineers` skill](https://github.com/KeenSoftwareHouse/Se2PrototypeHubandSkill/blob/main/prototype-engineers/SKILL.md) indexed with descriptions, progress, tasks, and playtest handoffs.
 - Launch several compatible SE2 prototypes together from one selection.
 - Track project phase, tasks, progress, and agent handoff notes.
 - Connect MCP clients directly to the running desktop app.
