@@ -1,0 +1,77 @@
+{
+  "name": "myhub",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Dashboard locale single-user per prototipi e lavori continuativi (Codex, Claude Code, OpenCode) con database SQLite condiviso e server MCP STDIO.",
+  "author": "MyHub",
+  "desktopName": "MyHub",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "dist/cli.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/cli.js ui",
+    "mcp": "node dist/cli.js mcp",
+    "desktop": "npm run build && electron desktop/main.cjs",
+    "desktop:package": "npm run build && electron-builder --linux AppImage",
+    "import:se2": "node scripts/importSe2SolBindings.mjs",
+    "test": "npm run build && node scripts/apiSmoke.mjs && node scripts/mcpSmoke.mjs && node scripts/importSmoke.mjs && node scripts/launchSmoke.mjs && node scripts/prototypeImportSmoke.mjs"
+  },
+  "build": {
+    "appId": "com.myhub.desktop",
+    "productName": "MyHub",
+    "extraMetadata": {
+      "main": "desktop/main.cjs"
+    },
+    "asar": true,
+    "npmRebuild": false,
+    "asarUnpack": [
+      "dist/**",
+      "public/**",
+      "node_modules/**",
+      "package.json"
+    ],
+    "files": [
+      "desktop/**",
+      "dist/**",
+      "public/**",
+      "package.json",
+      "README.md"
+    ],
+    "extraResources": [
+      {
+        "from": "node_modules/node/bin/node",
+        "to": "node"
+      }
+    ],
+    "linux": {
+      "category": "Utility",
+      "syncDesktopName": true,
+      "target": [
+        "AppImage"
+      ],
+      "synopsis": "Desktop hub for Space Engineers 2 prototypes"
+    },
+    "directories": {
+      "output": "release"
+    }
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "better-sqlite3": "11.10.0",
+    "yauzl": "^3.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.0",
+    "@types/node": "^20.0.0",
+    "@types/yauzl": "^3.4.0",
+    "electron": "^41.7.1",
+    "electron-builder": "^26.18.0",
+    "node": "20.20.1",
+    "typescript": "^5.5.0"
+  }
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MyHub — Projects</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234f46e5'/%3E%3Cpath d='M9 22V10l7 7 7-7v12' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/" title="Back to projects">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="7" fill="var(--accent)" />
+          <path d="M9 22V10l7 7 7-7v12" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-name">MyHub</span>
+      </a>
+      <span class="brand-sub">Local hub for prototypes and ongoing projects</span>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost" data-action="open-community">Community</button>
+        <button class="btn btn-ghost" data-action="open-mcp">MCP setup</button>
+        <button class="btn btn-ghost" data-action="import-prototype">⇧ Import prototype</button>
+        <button class="btn btn-primary" data-action="new-project">＋ New project</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="view" class="container" aria-live="polite">
+    <div class="loading">Loading…</div>
+  </main>
+
+  <footer class="footer">
+    <span id="footer-meta" class="muted"></span>
+  </footer>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="assertive"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
