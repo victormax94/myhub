@@ -96,7 +96,7 @@ The MCP server gives AI clients a shared, persistent view of your MyHub project 
 
 Typical workflows include:
 
-- **Find the right prototype before making changes.** Ask an agent to list projects, identify the SOL-R2 bindings prototype, and inspect its phase, repository path, tasks, and recent handoff notes.
+- **Find the right prototype before making changes.** Ask an agent to list projects and inspect a prototype's phase, repository path, tasks, and recent handoff notes.
 - **Plan and track implementation work.** Have the agent add tasks for a feature or playtest, update task status as work progresses, or update the project phase. Updates use record revisions to detect edits made by another client; on a conflict, the agent should reload the project or task and retry with its current revision.
 - **Resume work in another client or later session.** Ask for the project's handoff snapshot. It summarizes phase, task counts, blockers, the latest note, and the next task. The next agent can read the full project and continue from that context.
 - **Record playtest results and decisions.** After a game session, ask the agent to add a handoff note with the outcome, relevant artifact path, next step, author, and optionally the related task. Notes form an append-only history.
@@ -104,7 +104,7 @@ Typical workflows include:
 
 For example, you can ask an MCP-connected agent:
 
-> Find my Space Engineers 2 joystick-binding prototype. Summarize its current status and blockers, then add a task to test the ground controls.
+> Find my cockpit HUD prototype. Summarize its current status and blockers, then add a task to review the next playtest.
 
 After testing, you can ask:
 
@@ -150,13 +150,13 @@ Images are ordinary PNG, JPEG, GIF, or WebP files committed to the catalog repos
 
 1. Add image files to your repository, for example `images/preview.png`.
 2. Add the raw GitHub image URL to that prototype's `image` field in `myhub-community.json`.
-3. Commit and push the changes. MyHub refreshes the catalog when the repository is indexed.
+3. Submit the changes in a pull request. After it is merged, MyHub refreshes the catalog when the repository is indexed.
 
 Use screenshots or diagrams you have permission to publish. The catalog supports one preview image per entry.
 
 ## Repository and release workflow
 
-This source repository is prepared for public GitHub hosting. Push a version tag such as `v0.1.0` to trigger the included GitHub Actions workflow. It builds the Linux x64 AppImage and attaches versioned and stable download assets to a GitHub Release. The installer fetches the latest stable AppImage.
+This source repository is prepared for public GitHub hosting. Community changes are accepted through pull requests; see [CONTRIBUTING.md](CONTRIBUTING.md). Maintainers can push a version tag such as `v0.1.0` to trigger the included GitHub Actions workflow. It builds the Linux x64 AppImage and attaches versioned and stable download assets to a GitHub Release. The installer fetches the latest stable AppImage.
 
 ## Data and privacy
 

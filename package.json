@@ -17,8 +17,7 @@
     "mcp": "node dist/cli.js mcp",
     "desktop": "npm run build && electron desktop/main.cjs",
     "desktop:package": "npm run build && electron-builder --linux AppImage --publish never",
-    "import:se2": "node scripts/importSe2SolBindings.mjs",
-    "test": "npm run build && node scripts/apiSmoke.mjs && node scripts/mcpSmoke.mjs && node scripts/importSmoke.mjs && node scripts/launchSmoke.mjs && node scripts/prototypeImportSmoke.mjs"
+    "test": "npm run build && node scripts/apiSmoke.mjs && node scripts/mcpSmoke.mjs && node scripts/launchSmoke.mjs && node scripts/prototypeImportSmoke.mjs"
   },
   "build": {
     "appId": "com.myhub.desktop",
