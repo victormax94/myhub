@@ -28,7 +28,7 @@ chmod +x MyHub-*.AppImage
 ./MyHub-*.AppImage
 ```
 
-Alternatively, use the installer script after the public repository and its first release are available:
+Alternatively, install the latest release directly:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/victormax94/MyHub/main/install.sh | sh
@@ -45,7 +45,7 @@ npm ci
 npm run build
 npm start                 # browser UI at http://127.0.0.1:8765
 npm run desktop           # Electron desktop app
-npm run desktop:package   # release/MyHub-0.1.0.AppImage
+npm run desktop:package   # creates release/MyHub-<version>.AppImage
 ```
 
 MyHub includes a Node runtime in its desktop package. It creates its SQLite database and image directory on first launch. The desktop app can import a local prototype ZIP using **Import prototype**. Imported plugins are executable code: only install packages from sources you trust.
@@ -89,6 +89,38 @@ Add to `opencode.json`:
 ```
 
 Reload the client after configuration. The legacy STDIO server remains available with `node dist/cli.js mcp` for setups that prefer process-based MCP.
+
+## What the integrated MCP server is for
+
+The MCP server gives AI clients a shared, persistent view of your MyHub project records. When you switch between Codex, Claude Code, and OpenCode, each connected client can pick up the same project context instead of relying on a chat transcript being copied between tools.
+
+Typical workflows include:
+
+- **Find the right prototype before making changes.** Ask an agent to list projects, identify the SOL-R2 bindings prototype, and inspect its phase, repository path, tasks, and recent handoff notes.
+- **Plan and track implementation work.** Have the agent add tasks for a feature or playtest, update task status as work progresses, or update the project phase. Updates use record revisions to detect edits made by another client; on a conflict, the agent should reload the project or task and retry with its current revision.
+- **Resume work in another client or later session.** Ask for the project's handoff snapshot. It summarizes phase, task counts, blockers, the latest note, and the next task. The next agent can read the full project and continue from that context.
+- **Record playtest results and decisions.** After a game session, ask the agent to add a handoff note with the outcome, relevant artifact path, next step, author, and optionally the related task. Notes form an append-only history.
+- **Coordinate several AI tools without duplicating project state.** An agent can record progress through MCP; another connected client can then read those updates from the same local MyHub database.
+
+For example, you can ask an MCP-connected agent:
+
+> Find my Space Engineers 2 joystick-binding prototype. Summarize its current status and blockers, then add a task to test the ground controls.
+
+After testing, you can ask:
+
+> Record the playtest outcome in the prototype's handoff notes, mark the ground-controls task complete, and tell me the next open task.
+
+The MCP tools manage project metadata, tasks, and notes. They do not launch the game, install community packages, or browse arbitrary files; use the desktop app for prototype import, community catalogs, and game launch. MyHub must be running for its local HTTP MCP endpoint to be available.
+
+The server exposes these tools:
+
+| Tool | Purpose |
+| --- | --- |
+| `list_projects`, `get_project` | Find prototypes and inspect project details, tasks, and notes. |
+| `create_project`, `update_project` | Register a project or update its title, summary, repository path, or phase. |
+| `list_tasks`, `get_task`, `create_task`, `update_task` | Review and maintain project tasks and their status. |
+| `add_note` | Append a handoff or playtest note to the project's history. |
+| `handoff` | Get a compact snapshot with blockers, recent notes, and the next task. |
 
 ## Community catalogs
 
