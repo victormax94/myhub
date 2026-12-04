@@ -10,7 +10,8 @@
  * Database: quello risolto da src/config.ts (MYHUB_DB / MYHUB_DATA_DIR,
  * predefinito ~/.local/share/myhub/myhub.db).
  */
-import { pathToFileURL } from "node:url";
+import { pathToFileURL, fileURLToPath } from "node:url";
+import { dirname, resolve } from "node:path";
 import { resolveDbPath } from "../dist/config.js";
 import { HubService } from "../dist/service.js";
 
@@ -20,7 +21,7 @@ export const SE2_PROJECT = {
     "Plugin in-game per configurare i due Thrustmaster SOL-R2: catalogo delle azioni SE2, " +
     "profili XML multipli, cattura binding, conflitti, inversione e deadzone. " +
     "Build distribuita; test nel mondo e verifica fisica dei joystick ancora da completare.",
-  repo_path: "/home/victormax/workspace/spaceengineerworks/SE2SolBindings",
+  repo_path: process.env.SE2SOLBINDINGS_REPO ?? resolve(dirname(fileURLToPath(import.meta.url)), "../../SE2SolBindings"),
   phase: "prototype",
 };
 

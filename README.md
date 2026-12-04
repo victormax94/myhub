@@ -119,7 +119,7 @@ Use screenshots or diagrams you have permission to publish. The catalog supports
 
 ## Repository and release workflow
 
-This source repository is prepared for public GitHub hosting. After creating `victormax94/MyHub` as a public repository and pushing the `main` branch, push a `v*` tag (for example `v0.1.0`). GitHub Actions builds the Linux x64 AppImage and attaches it to a GitHub Release. The installer and README download links then point to the published release.
+This source repository is prepared for public GitHub hosting. Push a version tag such as `v0.1.0` to trigger the included GitHub Actions workflow. It builds the Linux x64 AppImage and attaches versioned and stable download assets to a GitHub Release. The installer fetches the latest stable AppImage.
 
 ## Data and privacy
 
