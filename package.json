@@ -1,6 +1,6 @@
 {
   "name": "myhub",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": false,
   "description": "Dashboard locale single-user per prototipi e lavori continuativi (Codex, Claude Code, OpenCode) con database SQLite condiviso e server MCP STDIO.",
   "author": "MyHub",
@@ -16,7 +16,7 @@
     "start": "node dist/cli.js ui",
     "mcp": "node dist/cli.js mcp",
     "desktop": "npm run build && electron desktop/main.cjs",
-    "desktop:package": "npm run build && electron-builder --linux AppImage",
+    "desktop:package": "npm run build && electron-builder --linux AppImage --publish never",
     "import:se2": "node scripts/importSe2SolBindings.mjs",
     "test": "npm run build && node scripts/apiSmoke.mjs && node scripts/mcpSmoke.mjs && node scripts/importSmoke.mjs && node scripts/launchSmoke.mjs && node scripts/prototypeImportSmoke.mjs"
   },
