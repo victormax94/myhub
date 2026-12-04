@@ -1,0 +1,16 @@
+node_modules/
+dist/
+release/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+*.db
+*.db-shm
+*.db-wal
+.DS_Store
+.idea/
+.vscode/
+
+assets/se2-*.json
